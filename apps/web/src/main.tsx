@@ -21,7 +21,7 @@ try {
   if (error instanceof ApiConfigError) {
     const pre = document.createElement('pre');
     pre.className = 'config-error';
-    pre.textContent = `Yalla cannot start.\n\n${error.message}\n\nSee apps/web/.env.example.`;
+    pre.textContent = `Book[eat] cannot start.\n\n${error.message}\n\nSee apps/web/.env.example.`;
     container.replaceChildren(pre);
   }
   throw error;

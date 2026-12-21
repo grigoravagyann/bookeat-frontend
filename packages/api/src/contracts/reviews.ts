@@ -99,7 +99,7 @@ export interface ModeratedReview {
   readonly hiddenByPlatform: boolean;
   /**
    * Who at the venue hid it, by their name now. Null while visible, when the
-   * Yalla team hid it, or from a server that does not say.
+   * Book[eat] team hid it, or from a server that does not say.
    */
   readonly hiddenByName: string | null;
   /** The venue's reply. Kept on a hidden review too: the venue sees what it wrote. */
@@ -203,18 +203,18 @@ const NAME_CHARACTERS = /[^\p{L}\p{M}-]/gu;
 
 const MAX_FIRST_NAME = 24;
 
-export const ANONYMOUS_AUTHOR = 'Yalla diner';
+export const ANONYMOUS_AUTHOR = 'Book[eat] diner';
 
 /**
  * The `authorName` rule (K8), written once so the mocks answer what the server
  * answers.
  *
  * 1. Take the first word of the display name.
- * 2. If it contains `@`, a digit, `/` or `www.`, the name is `"Yalla diner"`.
+ * 2. If it contains `@`, a digit, `/` or `www.`, the name is `"Book[eat] diner"`.
  * 3. Otherwise keep only letters (any script) and hyphens, at most 24 characters.
  * 4. Add `" X."` only if the second word starts with a letter.
  *
- * `"ani@example.test"` and `"+374 91 000 999"` are `"Yalla diner"`;
+ * `"ani@example.test"` and `"+374 91 000 999"` are `"Book[eat] diner"`;
  * `"Anahit Sargsyan"` is `"Anahit S."`; `"Անահիտ Սարգսյան"` is `"Անահիտ Ս."`.
  */
 export function publicAuthorName(displayName: string | null | undefined): string {

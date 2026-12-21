@@ -83,3 +83,8 @@ export async function logOut(page: Page): Promise<void> {
   await expect(page.getByRole('button', { name: 'Create account', exact: true })).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Explore', exact: true })).toHaveCount(0);
 }
+
+/** For a name put inside a pattern: the brackets in "Book[eat]" would match one letter. */
+export function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}

@@ -112,7 +112,7 @@ export interface paths {
          * Send a one-time code to a phone number
          * @description Issues a six-digit code, good for five minutes and five attempts, and hands it to the configured sender.
          *
-         *     The response is **identical** whether or not the number already has an account. Nothing here reads the account table, so there is no field and no timing difference to tell the two apart - this endpoint cannot be used to ask who has a Yalla account.
+         *     The response is **identical** whether or not the number already has an account. Nothing here reads the account table, so there is no field and no timing difference to tell the two apart - this endpoint cannot be used to ask who has a Book[eat] account.
          *
          *     Rate limited per address by the pipeline and per phone number by the service. Codes cost money to send, so an unlimited request endpoint is an invoice generator.
          *
@@ -3745,7 +3745,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Every venue on Yalla, for the browse case
+         * Every venue on Book[eat], for the browse case
          * @description Active, non-suspended venues with their active branches: name, type, the slug pair that addresses each branch, its IANA `timeZoneId`, whether it is open now, and a **live free-table count**: every table nobody is sitting at, walk-in-only stools included, the same tables the branch page's `tableCount` counts.
          *
          *     The estate is cached for minutes; the table counts, open-now and which branches are still published for fifteen seconds, because a stale menu is fine and a stale table count is the one thing here that can waste somebody's evening. A suspended venue leaves the list within that window.
@@ -13036,7 +13036,7 @@ export interface components {
         /** @description One published review. */
         "Yalla.Application.Public.PublicReviewView": {
             /**
-             * @description "Anahit S." - a first name and an initial, "Yalla diner" when the name cannot be shown. Never the
+             * @description "Anahit S." - a first name and an initial, "Book[eat] diner" when the name cannot be shown. Never the
              *     full name, a number, an email or any id. See `BranchReview.PublicAuthorName`.
              */
             authorName: string;
@@ -14082,7 +14082,7 @@ export interface components {
              * Format: int32
              * @description Bookings whose time came and went with nobody on the floor settling them (review S5): confirmed and past their end
              *     with nobody seating or marking them, or opened only from the booking code with nothing ordered or paid. Neither a
-             *     visit nor a no-show - most often a venue that does not seat guests in Yalla.
+             *     visit nor a no-show - most often a venue that does not seat guests in Book[eat].
              */
             unmarked: number;
         };
@@ -14819,7 +14819,7 @@ export interface components {
             hiddenAtUtc?: string | null;
             /**
              * @description The full name of the venue staff member who took it down, read live. Null when it is shown, and when
-             *     the platform took it down - the console says "the Yalla team" and never names a platform admin.
+             *     the platform took it down - the console says "the Book[eat] team" and never names a platform admin.
              */
             hiddenByName?: string | null;
             /**
@@ -19621,7 +19621,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Yalla.Api.Errors.UnifiedErrorEnvelope"];
                 };
             };
-            /** @description The venue is suspended or no longer on Yalla. */
+            /** @description The venue is suspended or no longer on Book[eat]. */
             409: {
                 headers: {
                     [name: string]: unknown;

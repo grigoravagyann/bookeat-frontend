@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Yalla API",
+    "title": "Book[eat] API",
     "description": "Table reservation and in-app ordering for restaurants and cafes. Consumed by the diner app, the staff tablet and the admin panel.\n\nConventions: money is a whole count of Armenian dram (properties suffixed `Amd`); every instant is UTC; wall-clock values (opening hours, the local date and time on a booking) are dates and times in the branch's own time zone and are never converted; enums are integers matching the database, with each member documented on the schema.\n\nEvery failure is an RFC 7807 problem document. Branch on its `code`, which is a stable slug, never on the message.",
     "version": "v1"
   },
@@ -8251,7 +8251,7 @@
           "auth"
         ],
         "summary": "Send a one-time code to a phone number",
-        "description": "Issues a six-digit code, good for five minutes and five attempts, and hands it to the configured sender.\n\nThe response is **identical** whether or not the number already has an account. Nothing here reads the account table, so there is no field and no timing difference to tell the two apart - this endpoint cannot be used to ask who has a Yalla account.\n\nRate limited per address by the pipeline and per phone number by the service. Codes cost money to send, so an unlimited request endpoint is an invoice generator.\n\nIn Development the code comes back in `developmentCode`, so the flow works with no SMS provider wired up. That field is always null anywhere else.\n\n**No SMS provider, no code.** Outside Development with no sender configured this answers **503 `sms-unavailable`** instead of accepting a request it cannot deliver: prove the number with Telegram. `GET /api/auth/diner/phone-proof` says so in advance.",
+        "description": "Issues a six-digit code, good for five minutes and five attempts, and hands it to the configured sender.\n\nThe response is **identical** whether or not the number already has an account. Nothing here reads the account table, so there is no field and no timing difference to tell the two apart - this endpoint cannot be used to ask who has a Book[eat] account.\n\nRate limited per address by the pipeline and per phone number by the service. Codes cost money to send, so an unlimited request endpoint is an invoice generator.\n\nIn Development the code comes back in `developmentCode`, so the flow works with no SMS provider wired up. That field is always null anywhere else.\n\n**No SMS provider, no code.** Outside Development with no sender configured this answers **503 `sms-unavailable`** instead of accepting a request it cannot deliver: prove the number with Telegram. `GET /api/auth/diner/phone-proof` says so in advance.",
         "operationId": "requestDinerCode",
         "requestBody": {
           "content": {
@@ -11885,7 +11885,7 @@
             }
           },
           "409": {
-            "description": "The venue is suspended or no longer on Yalla.",
+            "description": "The venue is suspended or no longer on Book[eat].",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17019,7 +17019,7 @@
         "tags": [
           "diner"
         ],
-        "summary": "Every venue on Yalla, for the browse case",
+        "summary": "Every venue on Book[eat], for the browse case",
         "description": "Active, non-suspended venues with their active branches: name, type, the slug pair that addresses each branch, its IANA `timeZoneId`, whether it is open now, and a **live free-table count**: every table nobody is sitting at, walk-in-only stools included, the same tables the branch page's `tableCount` counts.\n\nThe estate is cached for minutes; the table counts, open-now and which branches are still published for fifteen seconds, because a stale menu is fine and a stale table count is the one thing here that can waste somebody's evening. A suspended venue leaves the list within that window.\n\n**Rate limited on budgets of its own**, per caller and city-wide, not the page budget: this is the diner app's Explore screen, and a phone network puts thousands of phones behind one address.",
         "operationId": "getPublicVenues",
         "responses": {
@@ -42138,7 +42138,7 @@
           },
           "authorName": {
             "type": "string",
-            "description": "\"Anahit S.\" - a first name and an initial, \"Yalla diner\" when the name cannot be shown. Never the\nfull name, a number, an email or any id. See `BranchReview.PublicAuthorName`."
+            "description": "\"Anahit S.\" - a first name and an initial, \"Book[eat] diner\" when the name cannot be shown. Never the\nfull name, a number, an email or any id. See `BranchReview.PublicAuthorName`."
           },
           "rating": {
             "type": "integer",
@@ -44042,7 +44042,7 @@
           },
           "unmarked": {
             "type": "integer",
-            "description": "Bookings whose time came and went with nobody on the floor settling them (review S5): confirmed and past their end\nwith nobody seating or marking them, or opened only from the booking code with nothing ordered or paid. Neither a\nvisit nor a no-show - most often a venue that does not seat guests in Yalla.",
+            "description": "Bookings whose time came and went with nobody on the floor settling them (review S5): confirmed and past their end\nwith nobody seating or marking them, or opened only from the booking code with nothing ordered or paid. Neither a\nvisit nor a no-show - most often a venue that does not seat guests in Book[eat].",
             "format": "int32"
           },
           "isNewGuest": {
@@ -45355,7 +45355,7 @@
           },
           "hiddenByName": {
             "type": "string",
-            "description": "The full name of the venue staff member who took it down, read live. Null when it is shown, and when\nthe platform took it down - the console says \"the Yalla team\" and never names a platform admin.",
+            "description": "The full name of the venue staff member who took it down, read live. Null when it is shown, and when\nthe platform took it down - the console says \"the Book[eat] team\" and never names a platform admin.",
             "nullable": true
           }
         },

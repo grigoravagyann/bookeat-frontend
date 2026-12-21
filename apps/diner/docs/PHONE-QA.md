@@ -42,14 +42,14 @@ note the step number and take a screenshot.
 
 1. **Launch on the LAN URL.** Run `pnpm dev:diner` and open the `exp://<laptop LAN address>:8081`
    link on the phone.
-   **Expect:** the Explore tab lists **Yalla Demo Cafe** with its cover photo, a
+   **Expect:** the Explore tab lists **Book[eat] Demo Cafe** with its cover photo, a
    star rating and a review count. Mock places here mean the app is on
    `EXPO_PUBLIC_DATA_SOURCE=mock`. A red screen naming `EXPO_PUBLIC_API_URL`, or
    "You are offline", means the phone cannot reach the backend: see the root
    README.
 
    **Start the push check now**, so it lands while you do steps 2 to 5. Sign in
-   with the test number, open Yalla Demo Cafe, and book the **earliest slot more
+   with the test number, open Book[eat] Demo Cafe, and book the **earliest slot more
    than three hours from now**, for two, with a short note. Allow notifications
    on the confirmation screen.
    **Expect:** the booking-confirmed screen, then the booking under Bookings. The
@@ -57,7 +57,7 @@ note the step number and take a screenshot.
    in about five minutes. (If the venue is closed three hours from now, run step
    6 another time.)
 
-2. **Scan the seeded QR.** In the console, open Venues, Yalla Demo Cafe, the
+2. **Scan the seeded QR.** In the console, open Venues, Book[eat] Demo Cafe, the
    Yerevan Centre branch, then Floor plan, and select a table: its QR code is
    in the side panel. On the phone, open the Scan tab and point the
    camera at the laptop screen.
@@ -70,7 +70,7 @@ note the step number and take a screenshot.
    **Expect:** the new photo on Profile. It survives step 5.
 
 4. **The map marker shows.** Explore, open the map.
-   **Expect:** a marker for Yalla Demo Cafe at its address in Yerevan. Tapping it
+   **Expect:** a marker for Book[eat] Demo Cafe at its address in Yerevan. Tapping it
    shows the place's card. On an **Android development or store build** the map
    is Google Maps and needs an API key in `android.config.googleMaps.apiKey`
    (see "Needs something outside the code" in the app README); without one it is
