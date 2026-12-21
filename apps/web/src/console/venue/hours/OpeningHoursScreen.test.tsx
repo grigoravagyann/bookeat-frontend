@@ -56,9 +56,15 @@ async function waitForWeek() {
   await screen.findByRole('switch', { name: 'Monday: open' }, { timeout: 5000 });
 }
 
-/** A date `days` from today, as the date field takes it. */
+/**
+ * A date `days` from today, as the date field takes it. In December it counts from the 7th of
+ * January instead: the mock already lists the eve, the 1st and the 6th, and the form refuses a
+ * date that is on the list.
+ */
 function dateIn(days: number): string {
-  return new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+  const now = new Date();
+  const from = now.getUTCMonth() === 11 ? Date.UTC(now.getUTCFullYear() + 1, 0, 7) : now.getTime();
+  return new Date(from + days * 86_400_000).toISOString().slice(0, 10);
 }
 
 describe('the week', () => {

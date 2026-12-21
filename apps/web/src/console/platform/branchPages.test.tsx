@@ -110,7 +110,7 @@ describe('the public page', () => {
     renderAt(`${CASCADE}/public`);
     const listing = await screen.findByRole(
       'form',
-      { name: 'In the Time to Meet app' },
+      { name: 'In the Book[eat] app' },
       { timeout: 5000 },
     );
     expect(within(listing).getByRole('button', { name: 'Save listing' })).toBeTruthy();

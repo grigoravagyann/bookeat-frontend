@@ -1,7 +1,7 @@
 {
-  "name": "Time to Meet Console",
-  "short_name": "Time to Meet",
-  "description": "The Time to Meet console for venue owners, managers and the platform team.",
+  "name": "Book[eat] Console",
+  "short_name": "Book[eat]",
+  "description": "The Book[eat] console for venue owners, managers and the platform team.",
   "id": "/console",
   "start_url": "/",
   "scope": "/",

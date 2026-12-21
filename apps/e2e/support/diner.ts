@@ -66,7 +66,11 @@ export async function openTab(
       .filter({ visible: true })
       .last();
     if (!(await back.isVisible())) break;
+    // The closing screen keeps its Back button while it slides away. Wait for the one pressed to
+    // go, or the next step finds it again and clicks a button that is about to disappear.
+    const pressed = await back.elementHandle();
     await back.click();
+    await pressed?.waitForElementState('hidden', { timeout: 3_000 }).catch(() => undefined);
     await tab.or(back).first().waitFor({ state: 'visible' });
   }
   await tab.click();

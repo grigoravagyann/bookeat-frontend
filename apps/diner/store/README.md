@@ -1,7 +1,7 @@
 # Store listing assets
 
 What the App Store and Google Play need besides the build. The icon and splash live with the app
-(`../assets/images/`, the Time to Meet logo on white since 2026-10-29); this folder holds the
+(`../assets/images/`, the Book[eat] icon on burgundy, the splash on white, since 2026-12-21); this folder holds the
 screenshots.
 
 | Folder                       | Size        | For                                                                          |
@@ -38,4 +38,4 @@ node store/source/compose.cjs ../.. /tmp/yalla-raw store/screenshots
 ```
 
 `serve.cjs` exists because `expo serve` does not map `/place/<id>` onto the export's
-`place/[placeId].html`. Every brand raster (icons, splash layers, wordmarks, both apps) is regenerated from `assets/images/source/logo.png` with `node assets/images/source/render-brand.cjs ../..`.
+`place/[placeId].html`. The icons of both apps are regenerated from `assets/images/source/app-icon.png` with `node assets/images/source/render-icon.cjs ../..`; the splash layers, welcome logo and wordmarks with `node assets/images/source/render-brand.cjs ../..`.
