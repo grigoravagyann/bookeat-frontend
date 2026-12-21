@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { demoBranch, myReservations, newApi, registerDiner, uniqueTag } from '../../support/api';
-import { logIn, openTab } from '../../support/diner';
+import { escapeRegExp, logIn, openTab } from '../../support/diner';
 
 /**
  * Plan E1 spec 3. A verified diner books tomorrow from the place page with a note
@@ -26,7 +26,9 @@ test('A diner books tomorrow with a note, and Bookings lists it', async ({ page 
   await logIn(page, diner);
   await openTab(page, 'Explore');
   await page
-    .getByRole('button', { name: new RegExp(`^${demo.venueName} · ${demo.branchName}`) })
+    .getByRole('button', {
+      name: new RegExp(`^${escapeRegExp(`${demo.venueName} · ${demo.branchName}`)}`),
+    })
     .click();
   await page.waitForURL(`**/place/${demo.branchId}`);
   await page.getByRole('button', { name: 'Book a Table' }).click();

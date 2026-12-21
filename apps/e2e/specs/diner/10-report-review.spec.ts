@@ -11,7 +11,7 @@ import {
   uniqueTag,
   venueReviews,
 } from '../../support/api';
-import { logIn, openTab } from '../../support/diner';
+import { escapeRegExp, logIn, openTab } from '../../support/diner';
 
 /**
  * Addendum, review moderation: the diner side. A diner who sat at table 3 reviews
@@ -34,7 +34,7 @@ test("A diner reports another diner's review, and the venue's list counts the re
   await logIn(page, reporter);
   await openTab(page, 'Explore');
   await page
-    .getByRole('button', { name: new RegExp(`^${demo.venueName}`) })
+    .getByRole('button', { name: new RegExp(`^${escapeRegExp(demo.venueName)}`) })
     .first()
     .click();
   await page.waitForURL(`**/place/${demo.branchId}`);

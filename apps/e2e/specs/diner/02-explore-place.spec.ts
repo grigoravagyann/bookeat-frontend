@@ -11,7 +11,7 @@ import {
   SEED_BRANCH_SLUG,
   SEED_VENUE_SLUG,
 } from '../../support/api';
-import { logIn, openTab } from '../../support/diner';
+import { escapeRegExp, logIn, openTab } from '../../support/diner';
 
 /**
  * Plan E1 spec 2. Explore shows the seeded branch from the real API and opens it
@@ -33,7 +33,7 @@ test('Explore lists the demo branch with the API id, and its place page is real'
   await logIn(page, await registerDiner(api));
   await openTab(page, 'Explore');
   const card = page.getByRole('button', {
-    name: new RegExp(`^${demo.venueName} · ${demo.branchName}`),
+    name: new RegExp(`^${escapeRegExp(`${demo.venueName} · ${demo.branchName}`)}`),
   });
   await expect(card).toBeVisible();
   await card.click();

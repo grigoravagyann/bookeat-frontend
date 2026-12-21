@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { demoBranch, favorites, newApi, registerDiner } from '../../support/api';
-import { logIn, logOut, openTab } from '../../support/diner';
+import { escapeRegExp, logIn, logOut, openTab } from '../../support/diner';
 
 /**
  * Addendum K11. A heart tapped while signed in is saved to the account: it is in
@@ -43,7 +43,3 @@ test('A favourite saved while signed in is still there after logging out and in 
 
   await api.dispose();
 });
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
