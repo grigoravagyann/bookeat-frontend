@@ -293,7 +293,7 @@ describe('reviews (K8) and reporting one', () => {
               },
               {
                 reviewId: 'r2',
-                authorName: 'Yalla diner',
+                authorName: 'Book[eat] diner',
                 rating: 4,
                 createdAtUtc: 'a',
                 updatedAtUtc: 'a',

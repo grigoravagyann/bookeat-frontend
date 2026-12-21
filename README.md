@@ -1271,7 +1271,7 @@ involved. `pnpm dev:real` is now an alias of it.
 ### What you get
 
 - **The demo venue.** In Development the backend migrates the database and runs
-  its dev seed on every start, idempotently: the `yalla-demo` venue ("Yalla Demo
+  its dev seed on every start, idempotently: the `yalla-demo` venue ("Book[eat] Demo
   Cafe") and its `yerevan-centre` branch, with tables, opening hours, a waiter
   and a manager, a listing and reviews. Table pins are seeded onto the branch's
   cover photo, so they appear only on a backend whose seed also writes a cover;
