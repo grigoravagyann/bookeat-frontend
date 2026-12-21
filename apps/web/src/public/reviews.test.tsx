@@ -104,9 +104,7 @@ describe('the reviews summary', () => {
     const region = await screen.findByRole('region', { name: 'Reviews' });
     expect(await within(region).findByText('No reviews yet.')).toBeDefined();
     expect(
-      within(region).getByText(
-        'Only guests who came here through Time to Meet can leave a review.',
-      ),
+      within(region).getByText('Only guests who came here through Book[eat] can leave a review.'),
     ).toBeDefined();
     expect(within(region).queryByRole('button')).toBeNull();
   });

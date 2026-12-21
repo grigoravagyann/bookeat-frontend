@@ -4,14 +4,14 @@ import WORDMARK from '../../../assets/images/explore-wordmark.png';
 import { actionIcon, colors, layout, radius, space } from '../../theme';
 import { usePressScale } from '../motion/usePressScale';
 
-/** The logo's Time to Meet wordmark, 1082 × 206 trimmed to its ink. */
+/** The logo's Book[eat] wordmark, 891 × 168 trimmed to its ink. */
 const WORDMARK_HEIGHT = 28;
 /**
- * The capitals fill rows 3–166 of the 206 (the e's swash hangs below them): their middle sits this
- * share above the image's.
+ * The capital fills rows 11–142 of the 168 (the brackets hang below it): its middle sits this share
+ * above the image's.
  */
-const CAPS_LIFT = (103 - 84.5) / 206;
-const WORDMARK_WIDTH = Math.round((WORDMARK_HEIGHT * 1082) / 206);
+const CAPS_LIFT = (84 - 76.5) / 168;
+const WORDMARK_WIDTH = Math.round((WORDMARK_HEIGHT * 891) / 168);
 /** The unread dot on the bell, and the white ring round it. */
 const DOT = 9;
 const DOT_RING = 2;
@@ -27,7 +27,7 @@ export interface ExploreHeaderProps {
 }
 
 /**
- * The top of Explore, on white: the map in the left corner, the Time to Meet wordmark
+ * The top of Explore, on white: the map in the left corner, the Book[eat] wordmark
  * from the logo in the middle, and the bell with its burgundy unread dot in
  * the right corner, both in the logo's burgundy. The two corners are the same round buttons, so the
  * wordmark sits truly centred.
@@ -87,8 +87,8 @@ const styles = StyleSheet.create({
     paddingTop: 0,
   },
   brand: { flex: 1, minWidth: 0, alignItems: 'center' },
-  // The R's and J's tails hang below the capitals: moved down by that much, the
-  // capitals' middle is level with the map's and the bell's.
+  // The brackets hang below the capital: moved down by that much, the capital's
+  // middle is level with the map's and the bell's.
   wordmark: {
     width: WORDMARK_WIDTH,
     height: WORDMARK_HEIGHT,

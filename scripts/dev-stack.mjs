@@ -962,8 +962,8 @@ async function printSummary({ options, lanIp, webHost, publicPath, allReady }) {
 
   const width = Math.max(...rows.map(([k]) => k.length));
   const title = allReady
-    ? `Time to Meet dev stack ready in ${elapsed()}`
-    : `Time to Meet dev stack started (${elapsed()}), not everything answered yet`;
+    ? `Book[eat] dev stack ready in ${elapsed()}`
+    : `Book[eat] dev stack started (${elapsed()}), not everything answered yet`;
   const line = '─'.repeat(64);
   const out = [
     '',

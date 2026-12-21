@@ -13,7 +13,7 @@
  * anything that looks like data goes to the network or fails loudly.
  */
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL_CACHE = `yalla-shell-${VERSION}`;
 
 /**
@@ -154,12 +154,12 @@ function pushPayload(event) {
     // Not JSON: fall through to the plain text, if any.
   }
   const text = event.data ? event.data.text() : '';
-  return { title: 'Time to Meet', body: text };
+  return { title: 'Book[eat]', body: text };
 }
 
 self.addEventListener('push', (event) => {
   const data = pushPayload(event);
-  const title = typeof data.title === 'string' && data.title ? data.title : 'Time to Meet';
+  const title = typeof data.title === 'string' && data.title ? data.title : 'Book[eat]';
   const options = {
     body: typeof data.body === 'string' ? data.body : '',
     // The collapse key: a newer push about the same booking or table replaces

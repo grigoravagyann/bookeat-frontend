@@ -1,7 +1,7 @@
 {
-  "name": "Time to Meet Staff",
-  "short_name": "Time to Meet",
-  "description": "The floor tablet and the staff phone for Time to Meet venue staff.",
+  "name": "Book[eat] Staff",
+  "short_name": "Book[eat]",
+  "description": "The floor tablet and the staff phone for Book[eat] venue staff.",
   "id": "/staff",
   "start_url": "/staff",
   "scope": "/staff",

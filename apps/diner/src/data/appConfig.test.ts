@@ -36,7 +36,7 @@ describe('app.config.js', () => {
 });
 
 /**
- * The Time to Meet rename touches what a person reads — the name under the icon and
+ * The Book[eat] rename touches what a person reads — the name under the icon and
  * the permission prompts — and nothing a store, a link or a build is keyed on.
  */
 describe('app.json', () => {
@@ -49,11 +49,11 @@ describe('app.json', () => {
     expect(appJson.expo.extra.eas.projectId).toBe('cfd66f41-308a-47d0-991d-72f2538e7e9d');
   });
 
-  it('names Time to Meet, never Yalla, in every permission prompt', () => {
+  it('names Book[eat], never Yalla, in every permission prompt', () => {
     const plugins = JSON.stringify(appJson.expo.plugins);
     expect(plugins).not.toMatch(/Yalla uses/u);
-    expect(plugins).toMatch(/Time to Meet uses your location/u);
-    expect(plugins).toMatch(/Time to Meet uses the camera/u);
+    expect(plugins).toMatch(/Book\[eat\] uses your location/u);
+    expect(plugins).toMatch(/Book\[eat\] uses the camera/u);
   });
 });
 
@@ -117,19 +117,18 @@ describe('the splash screen', () => {
 });
 
 /**
- * The launcher icon is the Time to Meet logo on the splash’s white (2026-10-29), rendered by
- * assets/images/source/render-brand.cjs. A transparent pixel in the iOS icon is a store
- * rejection, and ink outside Android's 66 dp safe zone is cut off by some launchers' masks.
+ * The launcher icon is the Book[eat] icon, its brackets, fork, plate and knife on a flat burgundy
+ * (2026-12-21), rendered by assets/images/source/render-icon.cjs. A transparent pixel in the iOS
+ * icon is a store rejection, and art outside Android's 66 dp safe zone is cut off by some
+ * launchers' masks.
  */
+const ICON_GROUND = '#7A1F35';
+
 describe('the launcher icon', () => {
   const read = (file: string) => decodePng(readFileSync(new URL(`../../${file}`, import.meta.url)));
-  const splash = (appJson.expo.plugins as unknown[]).find(
-    (plugin): plugin is [string, { backgroundColor: string }] =>
-      Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
-  )![1];
   const { backgroundImage, foregroundImage, monochromeImage } = appJson.expo.android.adaptiveIcon;
 
-  it('puts the iOS icon and the Android back layer on the splash’s white, with no transparency', () => {
+  it('puts the iOS icon and the Android back layer on the icon’s burgundy, with no transparency', () => {
     for (const file of [appJson.expo.icon, backgroundImage]) {
       const image = read(file);
       expect([image.width, image.height]).toEqual([1024, 1024]);
@@ -142,7 +141,7 @@ describe('the launcher icon', () => {
       ] as const) {
         const [r, g, b, a] = image.pixel(x, y);
         expect(a, `${file} is opaque`).toBe(255);
-        expect(hex(r, g, b), file).toBe(splash.backgroundColor.toUpperCase());
+        expect(hex(r, g, b), file).toBe(ICON_GROUND);
       }
     }
   });

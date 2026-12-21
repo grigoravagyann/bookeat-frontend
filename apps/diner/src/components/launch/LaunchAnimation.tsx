@@ -1,10 +1,10 @@
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState, type Ref } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, StyleSheet } from 'react-native';
-import Svg, { Circle, Path, type CircleProps, type PathProps } from 'react-native-svg';
+import Svg, { Circle, G, Path, type CircleProps, type PathProps } from 'react-native-svg';
 import MARK from '../../../assets/images/splash-mark.png';
 import WORDMARK from '../../../assets/images/splash-wordmark.png';
-import { LAUNCH_GROUND, LAUNCH_INK, LAUNCH_LOGO_SIZE, MARK_DROP, MARK_STROKES } from './mark';
+import { LAUNCH_GROUND, LAUNCH_LOGO_SIZE, MARK_DROP, MARK_STROKES, MARK_TRANSFORM } from './mark';
 
 /**
  * `Animated.createAnimatedComponent` forces `collapsable={false}` on whatever it
@@ -38,12 +38,11 @@ void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 /** When each stroke starts and how long it draws, in ms: they overlap, one hand drawing. */
 const DRAW_TIMING = {
-  fork: { delay: 0, duration: 460 },
-  plate: { delay: 300, duration: 640 },
-  ticks: { delay: 520, duration: 420 },
-  hands: { delay: 700, duration: 340 },
-  hub: { delay: 900, duration: 160 },
-  knife: { delay: 760, duration: 520 },
+  bracketLeft: { delay: 0, duration: 560 },
+  bracketRight: { delay: 0, duration: 560 },
+  plate: { delay: 360, duration: 560 },
+  fork: { delay: 620, duration: 460 },
+  knife: { delay: 760, duration: 420 },
 } as const;
 /**
  * The drawn lines hand over to the logo's own mark. Quick, so the traced line
@@ -66,11 +65,11 @@ export interface LaunchAnimationProps {
 }
 
 /**
- * The opening: on white, the fork, the clock-face plate and the knife are drawn
- * in one burgundy line as in the logo, the clock's marks and hands after it; the
- * line gives way to the logo's own mark, the Time to Meet wordmark rises in beneath it, and the app fades up from underneath as
- * the logo eases forward. Shown once per launch. With Reduce Motion on, the
- * logo simply appears and fades.
+ * The opening: on white, the logo's two burgundy brackets are drawn, then the
+ * peach plate between them, the fork and the knife; the drawing gives way to
+ * the logo's own mark, the Book[eat] wordmark rises in beneath it, and the app
+ * fades up from underneath as the logo eases forward. Shown once per launch.
+ * With Reduce Motion on, the logo simply appears and fades.
  */
 export function LaunchAnimation({ appReady }: LaunchAnimationProps) {
   const [gone, setGone] = useState(false);
@@ -187,39 +186,41 @@ export function LaunchAnimation({ appReady }: LaunchAnimationProps) {
         <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateY: lift }] }]}>
           <Animated.View style={[StyleSheet.absoluteFill, { opacity: lines }]}>
             <Svg width="100%" height="100%" viewBox="0 0 1024 1024">
-              {MARK_STROKES.map((stroke) => {
-                const offset = progress[stroke.id]!.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [stroke.length, 0],
-                });
-                // A round cap draws a dot even for a zero-length dash: hidden until the line starts.
-                const shown = progress[stroke.id]!.interpolate({
-                  inputRange: [0, 0.03],
-                  outputRange: [0, 1],
-                  extrapolate: 'clamp',
-                });
-                const common = {
-                  opacity: shown,
-                  fill: 'none',
-                  stroke: LAUNCH_INK,
-                  strokeWidth: 6,
-                  strokeLinecap: 'round' as const,
-                  strokeLinejoin: 'round' as const,
-                  strokeDasharray: [stroke.length, stroke.length],
-                  strokeDashoffset: offset,
-                };
-                return stroke.kind === 'circle' ? (
-                  <AnimatedCircle
-                    key={stroke.id}
-                    cx={stroke.cx}
-                    cy={stroke.cy}
-                    r={stroke.r}
-                    {...common}
-                  />
-                ) : (
-                  <AnimatedPath key={stroke.id} d={stroke.d} {...common} />
-                );
-              })}
+              <G transform={MARK_TRANSFORM}>
+                {MARK_STROKES.map((stroke) => {
+                  const offset = progress[stroke.id]!.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [stroke.length, 0],
+                  });
+                  // A round cap draws a dot even for a zero-length dash: hidden until the line starts.
+                  const shown = progress[stroke.id]!.interpolate({
+                    inputRange: [0, 0.03],
+                    outputRange: [0, 1],
+                    extrapolate: 'clamp',
+                  });
+                  const common = {
+                    opacity: shown,
+                    fill: 'none',
+                    stroke: stroke.colour,
+                    strokeWidth: stroke.width,
+                    strokeLinecap: stroke.cap,
+                    strokeLinejoin: stroke.join,
+                    strokeDasharray: [stroke.length, stroke.length],
+                    strokeDashoffset: offset,
+                  };
+                  return stroke.kind === 'circle' ? (
+                    <AnimatedCircle
+                      key={stroke.id}
+                      cx={stroke.cx}
+                      cy={stroke.cy}
+                      r={stroke.r}
+                      {...common}
+                    />
+                  ) : (
+                    <AnimatedPath key={stroke.id} d={stroke.d} {...common} />
+                  );
+                })}
+              </G>
             </Svg>
           </Animated.View>
           <Animated.View style={[StyleSheet.absoluteFill, { opacity: settle }]}>
